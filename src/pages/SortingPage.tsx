@@ -4,18 +4,34 @@ import { ArrayBars } from "../components/ArrayBars";
 import { usePlayback } from "../usePlayback";
 import { generateQuickSortSteps } from "../algorithms/sorting/quickSort";
 import { generateMergeSortSteps } from "../algorithms/sorting/mergeSort";
+import { generateBubbleSortSteps } from "../algorithms/sorting/bubbleSort";
+import { generateInsertionSortSteps } from "../algorithms/sorting/insertionSort";
+import { generateHeapSortSteps } from "../algorithms/sorting/heapSort";
 
 const INITIAL_ARRAY = [8, 3, 9, 1, 6, 4, 2, 7];
 
-type Algo = "quick" | "merge";
+type Algo = "quick" | "merge" | "bubble" | "insertion" | "heap";
+
+const GENERATORS: Record<Algo, (arr: number[]) => ReturnType<typeof generateQuickSortSteps>> = {
+  quick: generateQuickSortSteps,
+  merge: generateMergeSortSteps,
+  bubble: generateBubbleSortSteps,
+  insertion: generateInsertionSortSteps,
+  heap: generateHeapSortSteps,
+};
+
+const LABELS: Record<Algo, string> = {
+  quick: "Quicksort",
+  merge: "Merge Sort",
+  bubble: "Bubble Sort",
+  insertion: "Insertion Sort",
+  heap: "Heap Sort",
+};
 
 export function SortingPage() {
   const [algo, setAlgo] = useState<Algo>("quick");
 
-  const steps = useMemo(
-    () => (algo === "quick" ? generateQuickSortSteps(INITIAL_ARRAY) : generateMergeSortSteps(INITIAL_ARRAY)),
-    [algo]
-  );
+  const steps = useMemo(() => GENERATORS[algo](INITIAL_ARRAY), [algo]);
 
   const playback = usePlayback(steps.length);
   const step = steps[playback.stepIndex];
@@ -25,12 +41,15 @@ export function SortingPage() {
       <div className="page-header">
         <h2>Sorting</h2>
         <div className="algo-switch">
-          <button className={algo === "quick" ? "active" : ""} onClick={() => { setAlgo("quick"); playback.reset(); }}>
-            Quicksort
-          </button>
-          <button className={algo === "merge" ? "active" : ""} onClick={() => { setAlgo("merge"); playback.reset(); }}>
-            Merge Sort
-          </button>
+          {(Object.keys(LABELS) as Algo[]).map((id) => (
+            <button
+              key={id}
+              className={algo === id ? "active" : ""}
+              onClick={() => { setAlgo(id); playback.reset(); }}
+            >
+              {LABELS[id]}
+            </button>
+          ))}
         </div>
       </div>
 

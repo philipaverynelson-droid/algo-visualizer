@@ -4,13 +4,18 @@ import { GraphCanvas } from "../components/GraphCanvas";
 import { usePlayback } from "../usePlayback";
 import { generateBfsSteps } from "../algorithms/graph/bfs";
 import { generateDijkstraSteps } from "../algorithms/graph/dijkstra";
+import { generateDfsSteps } from "../algorithms/graph/dfs";
 
-type Algo = "bfs" | "dijkstra";
+type Algo = "bfs" | "dfs" | "dijkstra";
 
 export function GraphPage() {
   const [algo, setAlgo] = useState<Algo>("bfs");
 
-  const steps = useMemo(() => (algo === "bfs" ? generateBfsSteps() : generateDijkstraSteps()), [algo]);
+  const steps = useMemo(() => {
+    if (algo === "bfs") return generateBfsSteps();
+    if (algo === "dfs") return generateDfsSteps();
+    return generateDijkstraSteps();
+  }, [algo]);
 
   const playback = usePlayback(steps.length);
   const step = steps[playback.stepIndex];
@@ -22,6 +27,9 @@ export function GraphPage() {
         <div className="algo-switch">
           <button className={algo === "bfs" ? "active" : ""} onClick={() => { setAlgo("bfs"); playback.reset(); }}>
             BFS
+          </button>
+          <button className={algo === "dfs" ? "active" : ""} onClick={() => { setAlgo("dfs"); playback.reset(); }}>
+            DFS
           </button>
           <button
             className={algo === "dijkstra" ? "active" : ""}

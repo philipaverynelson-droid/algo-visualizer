@@ -49,3 +49,12 @@ export interface NPCStep {
   activeId?: string;
   description: string;
 }
+
+export interface TSPStep {
+  route: string[];
+  cost: number;
+  bestRoute: string[];
+  bestCost: number;
+  isNewBest: boolean;
+  description: string;
+}

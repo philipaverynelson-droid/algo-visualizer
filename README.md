@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# Algorithm Visualizer
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An interactive, step-by-step visualizer for classic algorithms across four areas of computer science: sorting, graph traversal, dynamic programming, and NP-completeness. Built with React + TypeScript, fully client-side.
 
-Currently, two official plugins are available:
+Every algorithm runs as a pre-computed sequence of steps, played back through a shared set of controls (play/pause, step forward/back, scrub, speed) — so you can watch an algorithm run in real time or rewind to inspect any single step.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+### Sorting
+Quicksort and Merge Sort animated over a bar chart, with live highlighting of comparisons, swaps, pivots, and sorted regions.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Sorting visualization](docs/screenshots/sorting.jpg)
 
-## Expanding the Oxlint configuration
+### Graph Traversal
+BFS and Dijkstra's algorithm on a weighted graph, showing the frontier, visited nodes, running distances, and the final shortest path.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+![Graph traversal visualization](docs/screenshots/graph.jpg)
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+### Dynamic Programming — 0/1 Knapsack
+Watch the DP table fill in cell by cell, with the final optimal item selection highlighted.
+
+![Dynamic programming visualization](docs/screenshots/dp.jpg)
+
+### NP-Completeness — Subset Sum (Brute Force)
+A recursion-tree visualization of brute-force subset sum, showing the search space branch exponentially (include/exclude at every step) — a concrete, visual illustration of why NP-complete problems don't have known polynomial-time solutions.
+
+![NP-completeness visualization](docs/screenshots/npc.jpg)
+
+## Tech stack
+
+- React + TypeScript
+- Vite
+- No backend — every algorithm's step sequence is generated client-side and played back in the browser
+
+## Running locally
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Project structure
+
+```
+src/
+  algorithms/     # step-generator logic per category (sorting, graph, dp, npc)
+  components/     # visualizers (ArrayBars, GraphCanvas, DPTable, TreeView) + shared Controls
+  pages/           # one page per category, wiring an algorithm to its visualizer
+  usePlayback.ts   # shared play/pause/step/scrub/speed engine
+```
+
+Each algorithm module exposes a `generate*Steps()` function that returns an array of step snapshots; pages feed those steps into `usePlayback` and render the current step with the matching visualizer component. Adding a new algorithm to an existing category means writing a new step generator — the playback engine and visualizer are reused as-is.

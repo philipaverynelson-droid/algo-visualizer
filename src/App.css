@@ -412,3 +412,23 @@ main {
 .dot-solution {
   background: #4ade80;
 }
+
+/* --- TSP --- */
+.tsp-edge-best {
+  stroke: #4ade80;
+  stroke-width: 4;
+  opacity: 0.6;
+}
+
+.tsp-edge-current {
+  stroke: #fbbf24;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+}
+
+.tsp-cost-row {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--text-h);
+}

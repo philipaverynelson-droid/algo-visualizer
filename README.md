@@ -2,6 +2,8 @@
 
 An interactive, step-by-step visualizer for classic algorithms across four areas of computer science: sorting, graph traversal, dynamic programming, and NP-completeness. Built with React + TypeScript, fully client-side.
 
+**Live demo:** https://philipaverynelson-droid.github.io/algo-visualizer/
+
 Every algorithm runs as a pre-computed sequence of steps, played back through a shared set of controls (play/pause, step forward/back, scrub, speed) — so you can watch an algorithm run in real time or rewind to inspect any single step.
 
 ## Features

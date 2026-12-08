@@ -2,6 +2,8 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react()],
-})
+  // GitHub Pages serves the site from /algo-visualizer/; keep `/` for local dev.
+  base: command === 'build' ? '/algo-visualizer/' : '/',
+}))
